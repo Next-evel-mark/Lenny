@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dearest Lencer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(rgba(20, 10, 30, 0.85), rgba(40, 20, 50, 0.9)), 
+                        url('https://images.unsplash.com/photo-1533090368676-1fd25485db88?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(25, 15, 40, 0.92);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 20px 0;
+            box-shadow: 0 0 40px rgba(200, 100, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 182, 255, 0.3);
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #e0aaff, #c77dff, #9d4edd, #7b2cbf);
+            z-index: -1;
+            filter: blur(25px);
+            opacity: 0.7;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease-in-out;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #e0aaff, #c77dff, transparent);
+        }
+        
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.5rem;
+            color: #e0aaff;
+            text-shadow: 0 0 15px rgba(199, 125, 255, 0.8);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #f8f0ff;
+            margin-top: 15px;
+        }
+        
+        .letter-container {
+            padding: 40px 30px;
+            background: rgba(40, 25, 60, 0.65);
+            border-radius: 18px;
+            border: 1px solid rgba(199, 125, 255, 0.4);
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/soft-wallpaper.png');
+            opacity: 0.15;
+            pointer-events: none;
+            border-radius: 18px;
+        }
+        
+        .letter-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.9rem;
+            line-height: 1.9;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+            color: #f8f0ff;
+        }
+        
+        .letter-content p {
+            margin-bottom: 25px;
+            text-indent: 40px;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #e0aaff;
+            letter-spacing: 3px;
+        }
+        
+        .date {
+            text-align: right;
+            margin-top: 5px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #d8c1ff;
+        }
+        
+        .music-control {
+            text-align: center;
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .play-button {
+            background: rgba(199, 125, 255, 0.25);
+            border: 2px solid #c77dff;
+            color: #f8f0ff;
+            padding: 14px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            outline: none;
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 15px rgba(199, 125, 255, 0.3);
+        }
+        
+        .play-button:hover {
+            background: rgba(199, 125, 255, 0.4);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(199, 125, 255, 0.5);
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23e0aaff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+            background-size: cover;
+            opacity: 0;
+            animation: float 8s linear infinite;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.2rem;
+            color: #d8c1ff;
+            font-family: 'Playfair Display', serif;
+            padding-top: 20px;
+            border-top: 1px solid rgba(199, 125, 255, 0.3);
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 4s infinite ease-in-out;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .letter-content {
+                font-size: 1.6rem;
+            }
+            
+            .container {
+                padding: 25px 15px;
+            }
+            
+            .letter-container {
+                padding: 25px 15px;
+            }
+            
+            .signature {
+                font-size: 2.2rem;
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .letter-content {
+                font-size: 1.4rem;
+                line-height: 1.7;
+            }
+            
+            .play-button {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container pulse">
+        <div class="hearts" id="hearts"></div>
+        
+        <div class="header">
+            <h1>For My Beloved Lencer</h1>
+            <div class="subtitle">Every beat of my heart whispers your name</div>
+        </div>
+        
+        <div class="letter-container">
+            <div class="letter-content">
+                <p>My dearest Lencer,</p>
+                
+                <p>From the moment our paths crossed, my life gained colors I never knew existed. Your smile is the sunrise that brightens my darkest days, your laughter the melody that plays in my soul. With each passing moment, my love for you grows deeper, stronger, and more profound.</p>
+                
+                <p>I cherish the way your eyes light up when you talk about your dreams, the warmth of your hand in mine, and the comfort of your presence that feels like home. You've shown me a love that is patient, kind, and unconditional - a love I never imagined possible.</p>
+                
+                <p>In your embrace, I've found my sanctuary. In your heart, I've discovered my true home. The way you see beauty in the world inspires me to be a better person every day. Your strength, compassion, and grace leave me in awe, and I thank the universe daily for bringing you into my life.</p>
+                
+                <p>With you, every ordinary moment becomes extraordinary. A simple walk becomes an adventure, a quiet evening becomes a cherished memory, and every "I love you" feels like the first time. You are my greatest blessing, my most beautiful dream come true.</p>
+                
+                <p>I promise to cherish you, to support you in all your endeavors, to laugh with you in joy, and hold you in sorrow. I vow to be your safe harbor in every storm and your greatest cheerleader in every triumph. My love for you is eternal, unwavering, and boundless.</p>
+                
+                <p>Forever yours,</p>
+            </div>
+            
+            <div class="signature">Mark</div>
+            <div class="date">August 8, 2025</div>
+        </div>
+        
+        <div class="music-control">
+            <button class="play-button" id="playButton">
+                <i class="fas fa-music"></i>
+                <span>Play Our Song</span>
+            </button>
+        </div>
+        
+        <div class="footer">
+            Created with all my love, for you and only you - Mark
+        </div>
+    </div>
+    
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 45;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Random position
+                const leftPos = Math.random() * 100;
+                heart.style.left = `${leftPos}%`;
+                
+                // Random size
+                const size = Math.random() * 25 + 15;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                
+                // Random animation duration (8-15s)
+                const duration = Math.random() * 7 + 8;
+                heart.style.animation = `float ${duration}s linear infinite`;
+                
+                // Random delay
+                const delay = Math.random() * 5;
+                heart.style.animationDelay = `${delay}s`;
+                
+                // Random opacity
+                const opacity = Math.random() * 0.5 + 0.4;
+                heart.style.opacity = opacity;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Music player functionality
+        const playButton = document.getElementById('playButton');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        let isPlaying = false;
+        
+        playButton.addEventListener('click', () => {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                playButton.innerHTML = '<i class="fas fa-music"></i> <span>Play Our Song</span>';
+                playButton.style.background = 'rgba(199, 125, 255, 0.25)';
+            } else {
+                backgroundMusic.play().catch(e => console.log("Autoplay prevented: ", e));
+                playButton.innerHTML = '<i class="fas fa-pause"></i> <span>Pause Music</span>';
+                playButton.style.background = 'rgba(199, 125, 255, 0.4)';
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        // Initialize the page
+        window.addEventListener('load', () => {
+            createHearts();
+            
+            // Fade in effect for all elements
+            document.querySelectorAll('.header, .letter-container, .music-control, .footer').forEach(el => {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.style.transition = 'opacity 1.8s ease-in-out';
+                    el.style.opacity = '1';
+                }, 500);
+            });
+            
+            // Add a subtle pulse to the container
+            setInterval(() => {
+                document.querySelector('.container').classList.toggle('pulse');
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
